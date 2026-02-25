@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave Portal Demo | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="index" class="city-login-page">
+  <div class="city-bg-layer" aria-hidden="true">
+    <img src="assets/img/city-login-bg.jpg" alt="City background" class="city-bg-image">
+    <video class="city-bg-video" autoplay muted loop playsinline poster="assets/img/city-login-bg.jpg">
+      <source src="assets/video/city.mp4" type="video/mp4">
+    </video>
+    <div class="city-bg-overlay"></div>
+  </div>
+
+  <main class="city-login-wrap">
+    <section class="city-login-card">
+      <div class="city-card-top">
+        <p id="portal-tag" class="city-portal-tag">Advanced Leave Management Portal</p>
+        <div class="city-lang-switch" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+      </div>
+      <h1 id="login-title">Login</h1>
+      <p id="login-subtitle" class="city-subtitle">Secure role-based access for employee, HR, and management workflows.</p>
+
+      <form id="portal-login-form" class="city-login-form">
+        <label>
+          <span id="label-username-text">Username</span>
+          <input type="text" id="portal-username" value="demo.user@portal" autocomplete="username">
+        </label>
+        <label>
+          <span id="label-password-text">Password</span>
+          <input type="password" id="portal-password" value="12345678" autocomplete="current-password">
+        </label>
+        <div class="city-form-row">
+          <label class="remember-check">
+            <input type="checkbox" checked>
+            <span id="remember-text">Remember me</span>
+          </label>
+          <a href="#" id="forgot-link" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" id="primary-login-btn" class="city-main-login">Login</button>
+
+        <p id="city-role-label" class="city-role-label">Login As</p>
+        <div class="city-role-options">
+          <button id="role-employee" type="button" class="city-role-option demo-login" data-role="employee" data-name="Ahmed Khan" data-department="Sales" data-redirect="employee.html">
+            Employee
+          </button>
+          <button id="role-hr" type="button" class="city-role-option demo-login" data-role="hr" data-name="Noura Al-Harbi" data-department="HR" data-redirect="hr.html">
+            HR
+          </button>
+          <button id="role-management" type="button" class="city-role-option demo-login" data-role="manager" data-name="SHIEKH (GM)" data-department="Executive" data-redirect="manager.html">
+            Management
+          </button>
+        </div>
+      </form>
+
+      <p id="city-note" class="city-note">
+        Approvals are system-based. No signature image is used. Each action is recorded with role, timestamp, and reference ID.
+      </p>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

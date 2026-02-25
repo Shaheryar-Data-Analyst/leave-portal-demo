@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave Portal Demo | HR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="hr">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <p class="brand-title">Leave Portal</p>
+          <p class="brand-sub">HR Command Center</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="hr.html">Approvals <span class="nav-count" id="hr-nav-pending-count">0</span></a>
+        <a class="nav-item" href="#hr-tabs">Approval Queues</a>
+        <a class="nav-item" href="#notification-log">Notification Log</a>
+      </nav>
+      <button class="btn btn-ghost logout-btn">Sign Out</button>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <label class="search-box">
+          <input type="search" placeholder="Search by employee, request, or status">
+        </label>
+        <div class="user-box">
+          <span class="role-pill" data-current-role>HR</span>
+          <span class="avatar" data-avatar>HA</span>
+          <div>
+            <p class="user-name" data-current-user>Noura Al-Harbi</p>
+            <p class="user-sub">HR Officer</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <section class="section-header">
+          <div>
+            <h1>HR Leave Approvals</h1>
+            <p>Review and route requests with policy-compliant digital approvals.</p>
+          </div>
+        </section>
+
+        <section id="hr-tabs" class="card table-card">
+          <div class="card-head tabs">
+            <button class="tab-btn active" data-tab="pending-hr">Pending HR</button>
+            <button class="tab-btn" data-tab="pending-manager">Pending Manager</button>
+            <button class="tab-btn" data-tab="approved">Approved</button>
+            <button class="tab-btn" data-tab="rejected">Rejected</button>
+          </div>
+          <p class="muted hr-tab-help">Queue tabs show where each request is in the approval workflow.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request</th>
+                  <th>Employee</th>
+                  <th>Type</th>
+                  <th>Dates</th>
+                  <th>Balance</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hr-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="two-column">
+          <article id="hr-calendar" class="card calendar-card">
+            <div class="card-head calendar-head">
+              <h3>Leave Calendar</h3>
+              <div class="calendar-nav">
+                <button type="button" id="hr-calendar-prev" class="inline-btn">Prev</button>
+                <p id="hr-calendar-month-label" class="calendar-month-label">Month Year</p>
+                <button type="button" id="hr-calendar-next" class="inline-btn">Next</button>
+              </div>
+            </div>
+            <div class="team-calendar-shell">
+              <div class="team-weekdays">
+                <span>Monday</span>
+                <span>Tuesday</span>
+                <span>Wednesday</span>
+                <span>Thursday</span>
+                <span>Friday</span>
+                <span>Saturday</span>
+                <span>Sunday</span>
+              </div>
+              <div id="hr-month-grid" class="team-month-grid"></div>
+            </div>
+            <p class="muted">All leave requests are shown on this calendar for HR visibility.</p>
+          </article>
+
+          <article id="notification-log" class="card log-card">
+            <div class="card-head">
+              <h3>Notification Log</h3>
+            </div>
+            <ul id="notify-log-list" class="log-list"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <aside id="request-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Request View</h3>
+      <button type="button" class="icon-btn" id="close-drawer">&times;</button>
+    </div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </aside>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>
